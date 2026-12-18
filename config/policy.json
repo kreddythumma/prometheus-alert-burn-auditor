@@ -1,0 +1,84 @@
+{
+  "service_name": "core-banking-payments-api",
+  "slo": {
+    "target_availability": 0.995,
+    "window_days": 30,
+    "window_minutes": 43200,
+    "error_budget_rate": 0.005
+  },
+  "trace_generation": {
+    "seed": 20260415,
+    "base_rpm_day": 4200,
+    "base_rpm_night": 1100,
+    "baseline_error_rate": 0.0004,
+    "transient_spike_count": 24,
+    "transient_spike_duration_minutes": 2,
+    "transient_spike_error_rate": 0.035,
+    "fast_outage_count": 4,
+    "fast_outage_duration_minutes": 30,
+    "fast_outage_error_rate": 0.095,
+    "medium_degradation_count": 2,
+    "medium_degradation_duration_minutes": 150,
+    "medium_degradation_error_rate": 0.036,
+    "chronic_slow_leak_duration_minutes": 4800,
+    "chronic_slow_leak_error_rate": 0.006
+  },
+  "static_threshold": {
+    "window_minutes": 5,
+    "error_rate_threshold": 0.01,
+    "severity": "page"
+  },
+  "mwmbr_tiers": [
+    {
+      "name": "fast_burn_page",
+      "severity": "page",
+      "burn_rate": 14.4,
+      "long_window_minutes": 60,
+      "short_window_minutes": 5,
+      "budget_consumed_pct": 2.0,
+      "min_resolve_minutes": 10
+    },
+    {
+      "name": "medium_burn_page",
+      "severity": "page",
+      "burn_rate": 6.0,
+      "long_window_minutes": 360,
+      "short_window_minutes": 30,
+      "budget_consumed_pct": 5.0,
+      "min_resolve_minutes": 15
+    },
+    {
+      "name": "slow_burn_ticket",
+      "severity": "ticket",
+      "burn_rate": 1.0,
+      "long_window_minutes": 4320,
+      "short_window_minutes": 360,
+      "budget_consumed_pct": 10.0,
+      "min_resolve_minutes": 30
+    }
+  ],
+  "cardinality_policy": {
+    "max_allowed_series_per_metric": 10000,
+    "bytes_per_active_series": 3072,
+    "cloudwatch_usd_per_metric_month": 0.30,
+    "base_bounded_cardinality": {
+      "service": 1,
+      "endpoint": 12,
+      "status_class": 4,
+      "region": 2
+    },
+    "forbidden_high_cardinality_labels": {
+      "user_id": 250000,
+      "trace_id": 1200000,
+      "account_number": 180000,
+      "request_id": 1500000,
+      "session_id": 450000
+    }
+  },
+  "resolution_floor": {
+    "clean_window_minutes": 60,
+    "target_max_fpr": 0.001,
+    "target_min_precision": 0.90,
+    "real_incident_base_rate": 0.01
+  }
+}

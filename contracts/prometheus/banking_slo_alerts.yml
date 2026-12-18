@@ -1,0 +1,91 @@
+groups:
+  - name: banking_payments_slo_burn_alerts
+    interval: 1m
+    rules:
+      - alert: BankingPaymentsFastBurnPage
+        expr: |
+          (
+            sum(rate(http_server_requests_seconds_count{service="core-banking-payments-api",status=~"5.."}[1h]))
+            /
+            sum(rate(http_server_requests_seconds_count{service="core-banking-payments-api"}[1h]))
+          ) > (14.4 * 0.005)
+          and
+          (
+            sum(rate(http_server_requests_seconds_count{service="core-banking-payments-api",status=~"5.."}[5m]))
+            /
+            sum(rate(http_server_requests_seconds_count{service="core-banking-payments-api"}[5m]))
+          ) > (14.4 * 0.005)
+        for: 2m
+        labels:
+          severity: page
+          service: core-banking-payments-api
+          slo_window: 30d
+          burn_tier: fast
+        annotations:
+          summary: "Core banking payments fast error-budget burn (14.4x)"
+          description: "2% of the 30-day error budget will exhaust within 1 hour."
+
+      - alert: BankingPaymentsMediumBurnPage
+        expr: |
+          (
+            sum(rate(http_server_requests_seconds_count{service="core-banking-payments-api",status=~"5.."}[6h]))
+            /
+            sum(rate(http_server_requests_seconds_count{service="core-banking-payments-api"}[6h]))
+          ) > (6.0 * 0.005)
+          and
+          (
+            sum(rate(http_server_requests_seconds_count{service="core-banking-payments-api",status=~"5.."}[30m]))
+            /
+            sum(rate(http_server_requests_seconds_count{service="core-banking-payments-api"}[30m]))
+          ) > (6.0 * 0.005)
+        for: 5m
+        labels:
+          severity: page
+          service: core-banking-payments-api
+          slo_window: 30d
+          burn_tier: medium
+        annotations:
+          summary: "Core banking payments medium error-budget burn (6.0x)"
+          description: "5% of the 30-day error budget will exhaust within 6 hours."
+
+      - alert: BankingPaymentsSlowBurnTicket
+        expr: |
+          (
+            sum(rate(http_server_requests_seconds_count{service="core-banking-payments-api",status=~"5.."}[72h]))
+            /
+            sum(rate(http_server_requests_seconds_count{service="core-banking-payments-api"}[72h]))
+          ) > (1.0 * 0.005)
+          and
+          (
+            sum(rate(http_server_requests_seconds_count{service="core-banking-payments-api",status=~"5.."}[6h]))
+            /
+            sum(rate(http_server_requests_seconds_count{service="core-banking-payments-api"}[6h]))
+          ) > (1.0 * 0.005)
+        for: 15m
+        labels:
+          severity: ticket
+          service: core-banking-payments-api
+          slo_window: 30d
+          burn_tier: slow
+        annotations:
+          summary: "Core banking payments chronic slow burn (1.0x)"
+          description: "10% of the 30-day error budget is burning over 72 hours."
+
+  - name: legacy_unbounded_alerts_audit_target
+    interval: 1m
+    rules:
+      - alert: LegacyPaymentHighErrorRateStatic
+        expr: |
+          sum by (endpoint, user_id, trace_id) (
+            rate(http_server_requests_seconds_count{service="core-banking-payments-api",status=~"5.."}[5m])
+          )
+          /
+          sum by (endpoint, user_id, trace_id) (
+            rate(http_server_requests_seconds_count{service="core-banking-payments-api"}[5m])
+          ) > 0.01
+        for: 1m
+        labels:
+          severity: page
+          service: core-banking-payments-api
+        annotations:
+          summary: "Legacy static 5m > 1% alert with unbounded user_id and trace_id grouping"

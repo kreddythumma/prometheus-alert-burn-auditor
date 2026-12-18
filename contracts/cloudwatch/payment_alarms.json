@@ -1,0 +1,106 @@
+{
+  "Alarms": [
+    {
+      "AlarmName": "CoreBankingPayments-FastBurn-14.4x",
+      "AlarmDescription": "MWMBR fast burn: 1h long window and 5m short window both exceed 14.4x error budget",
+      "ComparisonOperator": "GreaterThanThreshold",
+      "EvaluationPeriods": 2,
+      "Threshold": 0,
+      "TreatMissingData": "notBreaching",
+      "Metrics": [
+        {
+          "Id": "err_1h",
+          "MetricStat": {
+            "Metric": {
+              "Namespace": "Banking/PaymentsAPI",
+              "MetricName": "Http5xxCount",
+              "Dimensions": [
+                {"Name": "Service", "Value": "core-banking-payments-api"}
+              ]
+            },
+            "Period": 3600,
+            "Stat": "Sum"
+          },
+          "ReturnData": false
+        },
+        {
+          "Id": "req_1h",
+          "MetricStat": {
+            "Metric": {
+              "Namespace": "Banking/PaymentsAPI",
+              "MetricName": "HttpRequestCount",
+              "Dimensions": [
+                {"Name": "Service", "Value": "core-banking-payments-api"}
+              ]
+            },
+            "Period": 3600,
+            "Stat": "Sum"
+          },
+          "ReturnData": false
+        },
+        {
+          "Id": "err_5m",
+          "MetricStat": {
+            "Metric": {
+              "Namespace": "Banking/PaymentsAPI",
+              "MetricName": "Http5xxCount",
+              "Dimensions": [
+                {"Name": "Service", "Value": "core-banking-payments-api"}
+              ]
+            },
+            "Period": 300,
+            "Stat": "Sum"
+          },
+          "ReturnData": false
+        },
+        {
+          "Id": "req_5m",
+          "MetricStat": {
+            "Metric": {
+              "Namespace": "Banking/PaymentsAPI",
+              "MetricName": "HttpRequestCount",
+              "Dimensions": [
+                {"Name": "Service", "Value": "core-banking-payments-api"}
+              ]
+            },
+            "Period": 300,
+            "Stat": "Sum"
+          },
+          "ReturnData": false
+        },
+        {
+          "Id": "burn_gate",
+          "Expression": "IF((err_1h / MAX([req_1h, 1])) > 0.072 AND (err_5m / MAX([req_5m, 1])) > 0.072, 1, 0)",
+          "Label": "FastBurnGate",
+          "ReturnData": true
+        }
+      ]
+    },
+    {
+      "AlarmName": "LegacyPayments-Static5m-1Pct",
+      "AlarmDescription": "Legacy single-window 5m static threshold alarm with user_id dimension",
+      "ComparisonOperator": "GreaterThanThreshold",
+      "EvaluationPeriods": 1,
+      "Threshold": 0.01,
+      "TreatMissingData": "notBreaching",
+      "Metrics": [
+        {
+          "Id": "err_rate_5m",
+          "MetricStat": {
+            "Metric": {
+              "Namespace": "Banking/PaymentsAPI",
+              "MetricName": "ErrorRate",
+              "Dimensions": [
+                {"Name": "Service", "Value": "core-banking-payments-api"},
+                {"Name": "user_id", "Value": "*"}
+              ]
+            },
+            "Period": 300,
+            "Stat": "Average"
+          },
+          "ReturnData": true
+        }
+      ]
+    }
+  ]
+}

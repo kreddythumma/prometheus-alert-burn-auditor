@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prometheus-alert-burn-auditor"
+version = "1.0.0"
+description = "Offline Prometheus SLO burn-rate, CloudWatch alarm, and label-cardinality auditor"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [
+    {name = "Keerthi Reddy Thumma", email = "kthumma@mycvcareer.com"},
+]
+dependencies = [
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+evidence = [
+    "matplotlib>=3.8",
+    "Pillow>=10.0",
+]
+
+[project.scripts]
+burn-auditor = "prometheus_alert_burn_auditor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
