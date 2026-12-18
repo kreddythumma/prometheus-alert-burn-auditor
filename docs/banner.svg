@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200"
+    height="240" viewBox="0 0 1200 240">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="55%" stop-color="#111c36"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#fb7185"/>
+    </linearGradient>
+    <linearGradient id="pulseGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.25"/>
+      <stop offset="50%" stop-color="#f43f5e" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.3"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="240" rx="18" fill="url(#bgGrad)"/>
+  <g stroke="#1e293b" stroke-width="1" opacity="0.55">
+    <line x1="0" y1="60" x2="1200" y2="60"/>
+    <line x1="0" y1="120" x2="1200" y2="120"/>
+    <line x1="0" y1="180" x2="1200" y2="180"/>
+    <line x1="240" y1="0" x2="240" y2="240"/>
+    <line x1="480" y1="0" x2="480" y2="240"/>
+    <line x1="720" y1="0" x2="720" y2="240"/>
+    <line x1="960" y1="0" x2="960" y2="240"/>
+  </g>
+  <polyline fill="none" stroke="url(#pulseGrad)" stroke-width="3.5"
+    points="30,195 190,195 230,188 260,120 285,195 470,195 520,190 560,72"
+    stroke-linecap="round"/>
+  <polyline fill="none" stroke="url(#pulseGrad)" stroke-width="3.5"
+    points="560,72 605,82 650,195 860,195 920,165 1170,162"/>
+  <circle cx="560" cy="72" r="6" fill="#fb7185"/>
+  <circle cx="260" cy="120" r="5" fill="#38bdf8"/>
+  <text x="64" y="96" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif"
+        font-size="42" font-weight="700" fill="url(#titleGrad)">
+    prometheus-alert-burn-auditor
+  </text>
+  <text x="64" y="136" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif"
+        font-size="19" fill="#cbd5e1">
+    Offline Prometheus SLO Burn-Rate, CloudWatch Alarm &amp; Label-Cardinality Auditor
+  </text>
+  <rect x="64" y="158" width="230" height="30" rx="15" fill="#0f172a"
+    stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="179" y="178" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif"
+        font-size="13" font-weight="600" fill="#7dd3fc">30-Day Minute Trace (43,200m)</text>
+  <rect x="308" y="158" width="215" height="30" rx="15"
+    fill="#0f172a" stroke="#fb7185" stroke-width="1.2"/>
+  <text x="415" y="178" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif"
+        font-size="13" font-weight="600" fill="#fda4af">MWMBR vs Static Thresholds</text>
+  <rect x="537" y="158" width="225" height="30" rx="15"
+    fill="#0f172a" stroke="#a78bfa" stroke-width="1.2"/>
+  <text x="649" y="178" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif"
+        font-size="13" font-weight="600" fill="#c4b5fd">1/N Resolution Floor Audit</text>
+</svg>

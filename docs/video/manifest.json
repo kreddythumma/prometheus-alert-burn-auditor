@@ -1,0 +1,25 @@
+{
+  "note": "Replay of real captured CLI stdout paced by recorded command execution.",
+  "fps": 6,
+  "frames": 68,
+  "segments": [
+    {
+      "command": "burn-auditor compare",
+      "exit_code": 0,
+      "duration_ms": 208.57,
+      "stdout_lines": 14
+    },
+    {
+      "command": "burn-auditor audit-contracts --strict",
+      "exit_code": 2,
+      "duration_ms": 74.26,
+      "stdout_lines": 6
+    },
+    {
+      "command": "burn-auditor floor",
+      "exit_code": 0,
+      "duration_ms": 189.43,
+      "stdout_lines": 6
+    }
+  ]
+}
