@@ -1,0 +1,64 @@
+{
+  "experiment": "exp2_slow_burn_and_cardinality",
+  "chronic_leak_error_rate_pct": 0.6,
+  "chronic_leak_burn_rate_x": 1.2,
+  "static_threshold_catches_chronic_leak": false,
+  "mwmbr_chronic_leak_delay_min": 3565,
+  "mwmbr_chronic_leak_delay_hours": 59.42,
+  "base_bounded_series": 96,
+  "contract_findings_count": 4,
+  "user_id_cloudwatch_series": 24000000,
+  "user_id_cloudwatch_monthly_usd": 7200000.0,
+  "user_id_and_trace_id_multiplier": 300000000000,
+  "cardinality_scenarios": [
+    {
+      "scenario": "bounded_baseline",
+      "labels_added": [],
+      "active_series": 96,
+      "multiplier": 1,
+      "tsdb_ram_gb": 0.0,
+      "cloudwatch_monthly_usd": 28.8
+    },
+    {
+      "scenario": "add_account_number",
+      "labels_added": [
+        "account_number"
+      ],
+      "active_series": 17280000,
+      "multiplier": 180000,
+      "tsdb_ram_gb": 49.44,
+      "cloudwatch_monthly_usd": 5184000.0
+    },
+    {
+      "scenario": "add_user_id",
+      "labels_added": [
+        "user_id"
+      ],
+      "active_series": 24000000,
+      "multiplier": 250000,
+      "tsdb_ram_gb": 68.66,
+      "cloudwatch_monthly_usd": 7200000.0
+    },
+    {
+      "scenario": "add_trace_id",
+      "labels_added": [
+        "trace_id"
+      ],
+      "active_series": 115200000,
+      "multiplier": 1200000,
+      "tsdb_ram_gb": 329.59,
+      "cloudwatch_monthly_usd": 34560000.0
+    },
+    {
+      "scenario": "add_user_id_and_trace_id",
+      "labels_added": [
+        "user_id",
+        "trace_id"
+      ],
+      "active_series": 28800000000000,
+      "multiplier": 300000000000,
+      "tsdb_ram_gb": 82397460.94,
+      "cloudwatch_monthly_usd": 8640000000000.0
+    }
+  ]
+}

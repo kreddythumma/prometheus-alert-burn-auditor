@@ -1,0 +1,19 @@
+{
+  "experiment": "exp3_resolution_floor",
+  "clean_windows_observed": 630,
+  "false_positives_observed": 0,
+  "measured_fpr": 0.0,
+  "resolution_floor_fpr": 0.001587,
+  "real_incident_base_rate": 0.01,
+  "precision_at_measured_fpr": 1.0,
+  "precision_at_floor_fpr": 0.8642,
+  "target_max_fpr": 0.001,
+  "target_min_precision": 0.9,
+  "windows_needed_for_target_fpr": 1000,
+  "days_needed_for_target_fpr": 41.7,
+  "windows_needed_for_target_precision": 892,
+  "days_needed_for_target_precision": 37.2,
+  "claim_supported_by_sample": false,
+  "precision_at_measured_fpr_pct": 100.0,
+  "precision_at_floor_fpr_pct": 86.42
+}

@@ -1,0 +1,32 @@
+{
+  "experiment": "exp1_static_vs_mwmbr",
+  "service_name": "core-banking-payments-api",
+  "seed": 20260415,
+  "window_minutes": 43200,
+  "transient_spikes_injected": 24,
+  "real_page_incidents_injected": 6,
+  "static_threshold": {
+    "page_alerts": 30,
+    "true_positive_pages": 6,
+    "false_positive_pages": 24,
+    "page_precision_pct": 20.0,
+    "page_recall_pct": 100.0,
+    "mean_fast_detection_delay_min": 0.0,
+    "chronic_leak_detected": false
+  },
+  "mwmbr_3_tier": {
+    "page_alerts": 6,
+    "ticket_alerts": 3,
+    "true_positive_pages": 6,
+    "false_positive_pages": 0,
+    "page_precision_pct": 100.0,
+    "page_recall_pct": 100.0,
+    "mean_fast_detection_delay_min": 17.0,
+    "chronic_leak_detected": true,
+    "chronic_leak_detection_delay_min": 3565
+  },
+  "flapping_war_story": {
+    "naive_short_window_reset_extra_pages": 1,
+    "hysteresis_hold_down_extra_pages": 0
+  }
+}
