@@ -16,10 +16,10 @@
     "transient_spike_error_rate": 0.035,
     "fast_outage_count": 4,
     "fast_outage_duration_minutes": 30,
-    "fast_outage_error_rate": 0.095,
+    "fast_outage_error_rate": 0.24,
     "medium_degradation_count": 2,
-    "medium_degradation_duration_minutes": 150,
-    "medium_degradation_error_rate": 0.036,
+    "medium_degradation_duration_minutes": 180,
+    "medium_degradation_error_rate": 0.068,
     "chronic_slow_leak_duration_minutes": 4800,
     "chronic_slow_leak_error_rate": 0.006
   },
